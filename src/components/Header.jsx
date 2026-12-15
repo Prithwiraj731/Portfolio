@@ -1,91 +1,69 @@
-import { useState, useEffect } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { NAV_LINKS } from '../data/content';
-import { Search } from 'lucide-react';
 
 export default function Header() {
-  const [scrolled, setScrolled] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [heroVisible, setHeroVisible] = useState(true);
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState('');
+  const header = useRef(null);
+  const toggle = useRef(null);
 
   useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 60);
-      setHeroVisible(window.scrollY < window.innerHeight * 0.7);
+    const update = () => {
+      const current = NAV_LINKS.filter(({ href }) =>
+        document.querySelector(href)?.getBoundingClientRect().top <= 140
+      ).at(-1);
+      setActive(current?.href || '');
     };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    const dismiss = event => {
+      if (!header.current.contains(event.target)) setOpen(false);
+    };
+    const close = () => setOpen(false);
+    window.addEventListener('resize', close);
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('hashchange', update);
+    document.addEventListener('pointerdown', dismiss);
+    document.addEventListener('focusin', dismiss);
+    update();
+    return () => {
+      window.removeEventListener('resize', close);
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('hashchange', update);
+      document.removeEventListener('pointerdown', dismiss);
+      document.removeEventListener('focusin', dismiss);
+    };
   }, []);
 
-  useEffect(() => {
-    document.body.style.overflow = menuOpen ? 'hidden' : '';
-    return () => { document.body.style.overflow = ''; };
-  }, [menuOpen]);
-
-  const handleNavClick = (e, href) => {
-    if (href.startsWith('https://wa.me/')) return; // Let WhatsApp links work normally
-    e.preventDefault();
-    setMenuOpen(false);
-    const el = document.querySelector(href);
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
-  };
-
-  const cls = ['header'];
-  if (scrolled) cls.push('scrolled');
-  if (heroVisible && !scrolled) cls.push('hero-visible');
+  function handleEscape(event) {
+    if (event.key === 'Escape' && open) {
+      setOpen(false);
+      toggle.current.focus();
+    }
+  }
 
   return (
-    <>
-      <header className={cls.join(' ')} id="header">
-        <div className="container">
-          <a href="#home" className="header__logo" onClick={(e) => handleNavClick(e, '#home')}>
-            <img src="/PORTFOLIO_LOGO.png" alt="Prithwiraj Mazumdar" className="header__logo-img" />
-          </a>
-
-          <nav className="header__nav">
-            {NAV_LINKS.map((link) => (
-              <a key={link.href} href={link.href} onClick={(e) => handleNavClick(e, link.href)}>
-                {link.label}
-              </a>
-            ))}
-          </nav>
-
-          <div className="header__actions">
-            <a 
-              href="https://wa.me/919832992240" 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className="header__cta"
-            >
-              Let's Build
-            </a>
-            <button
-              className={`header__menu-btn ${menuOpen ? 'open' : ''}`}
-              onClick={() => setMenuOpen(!menuOpen)}
-              aria-label="Toggle menu"
-            >
-              <span /><span /><span />
-            </button>
-          </div>
-        </div>
-      </header>
-
-      <nav className={`mobile-nav ${menuOpen ? 'open' : ''}`}>
-        {NAV_LINKS.map((link) => (
-          <a key={link.href} href={link.href} onClick={(e) => handleNavClick(e, link.href)}>
-            {link.label}
-          </a>
-        ))}
-        <a 
-          href="https://wa.me/919832992240" 
-          target="_blank" 
-          rel="noopener noreferrer"
-          className="btn btn--light" 
-          onClick={() => setMenuOpen(false)} 
-          style={{ marginTop: '1rem', fontSize: '1rem' }}
-        >
-          Let's Talk
+    <header className="header" ref={header} onKeyDown={handleEscape}>
+      <div className="container">
+        <a href="#home" className="header__logo" onClick={() => setOpen(false)}>
+          <img src="/PORTFOLIO_LOGO.png" alt="" className="header__logo-img" />
+          Prithwiraj
         </a>
-      </nav>
-    </>
+        <button ref={toggle} className="header__menu-btn" aria-expanded={open}
+          aria-controls="main-links" aria-label={open ? 'Close menu' : 'Open menu'}
+          onClick={() => setOpen(!open)}>
+          {open ? <X /> : <Menu />}
+        </button>
+        <nav id="main-links" aria-label="Main" className={open ? 'header__nav open' : 'header__nav'}>
+          {NAV_LINKS.map(({ href, label }) => (
+            <a key={href} href={href} aria-current={active === href ? 'location' : undefined}
+              onClick={() => setOpen(false)}>{label}</a>
+          ))}
+        </nav>
+        <a className="header__cta" href="https://wa.me/919832992240"
+          target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}>
+          Let’s Build <ArrowUpRight size={16} />
+        </a>
+      </div>
+    </header>
   );
 }

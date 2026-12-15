@@ -3,8 +3,8 @@ import { ABOUT } from '../data/content';
 import { Code2, Brain, Palette, Download, Eye, EyeOff, FileText } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import heroImage2 from '../assets/hero2.png';
-import resumePdf from '../assets/MY_RESUME.pdf';
+import heroImage2 from '../assets/hero2.webp';
+const resumePdf = '/MY_RESUME.pdf';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -41,7 +41,7 @@ export default function About() {
         <div className="about__grid">
           <div className="about__visual">
             <div className="about__image">
-              <img src={heroImage2} alt="About visualization" style={{ width: '100%', height: '100%', objectFit: 'cover', background: 'transparent' }} />
+              <img src={heroImage2} alt="" width="1080" height="1350" loading="lazy" />
             </div>
             <div className="about__badge">{ABOUT.badge}</div>
           </div>
@@ -59,14 +59,14 @@ export default function About() {
                       {Icon && <Icon />}
                     </div>
                     <div>
-                      <h4>{f.title}</h4>
+                      <h3>{f.title}</h3>
                       <p>{f.desc}</p>
                     </div>
                   </div>
                 );
               })}
             </div>
-            <a href="#services" className="btn btn--light" onClick={(e) => { e.preventDefault(); document.querySelector('#services')?.scrollIntoView({ behavior: 'smooth' }); }}>
+            <a href="#services" className="btn btn--light">
               Explore My Services
             </a>
           </div>
@@ -99,6 +99,7 @@ export default function About() {
                 className={`resume-btn resume-btn--preview ${showPreview ? 'resume-btn--active' : ''}`}
                 onClick={() => setShowPreview((prev) => !prev)}
                 id="resume-preview-btn"
+                aria-expanded={showPreview}
               >
                 {showPreview ? <EyeOff size={18} /> : <Eye size={18} />}
                 <span>{showPreview ? 'Hide Preview' : 'Preview Resume'}</span>

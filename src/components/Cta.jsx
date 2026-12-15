@@ -73,56 +73,51 @@ export default function Cta() {
       <div className="container">
         <div className="cta__inner">
           <div className="cta__content">
-            <h2 className="cta__title">GET IN TOUCH</h2>
+            <h2 className="cta__title">Get in touch</h2>
             <p className="cta__desc">
-              Whether you have a project in mind or just want to say hi, my inbox is always open. I'll get back to you as soon as I can!
+              Tell me what you’re building, where you need help and when you’d like to start.
             </p>
-            
+
             <form className="cta__form" onSubmit={handleSubmit}>
               <div className="form-group">
-                <input 
-                  type="text" 
-                  name="name" 
-                  placeholder="Your Name" 
-                  required 
+                <label htmlFor="contact-name">Your name</label>
+                <input id="contact-name" type="text" name="name" autoComplete="name"
+                  required
                   value={formData.name}
                   onChange={handleChange}
                 />
               </div>
               <div className="form-group">
-                <input 
-                  type="email" 
-                  name="email" 
-                  placeholder="Your Email" 
-                  required 
+                <label htmlFor="contact-email">Email address</label>
+                <input id="contact-email" type="email" name="email" autoComplete="email"
+                  required
                   value={formData.email}
                   onChange={handleChange}
                 />
               </div>
               <div className="form-group">
-                <textarea 
-                  name="message" 
-                  placeholder="Tell me what you need..." 
-                  rows="4" 
+                <label htmlFor="contact-message">Message</label>
+                <textarea id="contact-message" name="message"
+                  rows="4"
                   required
                   value={formData.message}
                   onChange={handleChange}
                 ></textarea>
               </div>
-              
+
               <div className="cta__buttons">
-                <button 
-                  type="submit" 
-                  className="btn btn--outline-light" 
+                <button
+                  type="submit"
+                  className="btn send-button"
                   disabled={isSending}
                   style={{ opacity: isSending ? 0.7 : 1, display: 'flex', alignItems: 'center', gap: '8px' }}
                 >
                   {isSending ? 'Sending...' : 'Send Message'} <Send size={16} />
                 </button>
-                <a 
-                  href="https://wa.me/919832992240" 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
+                <a
+                  href="https://wa.me/919832992240"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="btn btn--outline-light"
                   style={{ display: 'flex', alignItems: 'center', gap: '8px' }}
                 >
@@ -131,10 +126,10 @@ export default function Cta() {
               </div>
 
               {status.message && (
-                <div style={{ 
-                  marginTop: '1.5rem', 
-                  padding: '1rem', 
-                  borderRadius: '8px', 
+                <div role="status" style={{
+                  marginTop: '1.5rem',
+                  padding: '1rem',
+                  borderRadius: '8px',
                   fontSize: '0.9rem',
                   background: status.type === 'success' ? 'rgba(200, 255, 0, 0.1)' : 'rgba(255, 0, 0, 0.1)',
                   color: status.type === 'success' ? 'var(--accent)' : '#ff4444',
@@ -146,7 +141,7 @@ export default function Cta() {
               )}
             </form>
           </div>
-          
+
           <div className="cta__info">
             <div className="cta__info-item">
               <h3>Let's collaborate</h3>
@@ -154,11 +149,11 @@ export default function Cta() {
             </div>
             <div className="cta__info-item">
               <h3>WhatsApp</h3>
-              <p>+91 98329 92240</p>
+              <a href="tel:+919832992240">+91 98329 92240</a>
             </div>
             <div className="cta__info-item">
               <h3>Email</h3>
-              <p>prithwi1016@gmail.com</p>
+              <a href="mailto:prithwi1016@gmail.com">prithwi1016@gmail.com</a>
             </div>
           </div>
         </div>

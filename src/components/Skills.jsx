@@ -1,25 +1,8 @@
 import { useEffect, useRef } from 'react';
-import { 
-  ENGINEERING_FOCUS, 
-  TECH_STACK, 
-  ENGINEERING_PRINCIPLES, 
-  CURRENT_EXPLORATION 
-} from '../data/content';
-import { 
-  Terminal, Code2, BrainCircuit, ShieldAlert, 
-  Server, Palette, Wrench, Workflow, 
-  Rocket, Lightbulb, CheckCircle2
-} from 'lucide-react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { ENGINEERING_FOCUS } from '../data/content';
+import { Code2, BrainCircuit, ShieldAlert, Server } from 'lucide-react';
 
-gsap.registerPlugin(ScrollTrigger);
-
-const ICON_MAP = {
-  Terminal, Code2, BrainCircuit, ShieldAlert,
-  Server, Palette, Wrench, Workflow,
-  Rocket, Lightbulb
-};
+const ICON_MAP = { Code2, BrainCircuit, ShieldAlert, Server };
 
 export default function Skills() {
   const ref = useRef(null);
@@ -75,8 +58,7 @@ export default function Skills() {
     <section className="skills" id="expertise" ref={ref}>
       <div className="container">
         <div className="skills__header">
-          <h2 className="skills__title">ENGINEERING PROFILE</h2>
-          <p className="skills__subtitle">A refined overview of my technical direction, engineering focus areas, core stack, and operational philosophy.</p>
+          <h2 className="skills__title">Engineering skills</h2>
         </div>
 
         {/* 1. Engineering Focus */}
@@ -113,51 +95,7 @@ export default function Skills() {
           })}
         </div>
 
-        {/* 2. Technical Stack */}
-        <div className="skills__stack">
-          <h3 className="skills__section-label">Technical Stack</h3>
-          <div className="stack-grid">
-            {TECH_STACK.map((group, idx) => (
-              <div key={idx} className="stack-group reveal">
-                <h4 className="stack-group__category">{group.category}</h4>
-                <div className="stack-group__tags">
-                  {group.skills.map((skill, sIdx) => (
-                    <span key={sIdx} className="stack-tag">{skill}</span>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* 3. Engineering Principles */}
-        <div className="skills__principles">
-          <h3 className="skills__section-label">Engineering Principles</h3>
-          <div className="principles-grid">
-            {ENGINEERING_PRINCIPLES.map((principle) => (
-              <div key={principle.id} className="principle-card reveal">
-                <span className="principle-card__number">{principle.id}</span>
-                <p className="principle-card__text">{principle.text}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* 4. Currently Exploring */}
-        <div className="skills__exploring">
-          <h3 className="skills__section-label">Currently Exploring</h3>
-          <div className="exploring-tags">
-            {CURRENT_EXPLORATION.map((topic, idx) => (
-              <span key={idx} className="exploring-tag reveal">
-                <span className="exploring-tag__dot" />
-                {topic}
-              </span>
-            ))}
-          </div>
-        </div>
-
       </div>
     </section>
   );
 }
-

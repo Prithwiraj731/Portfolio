@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import About from './components/About';
@@ -34,7 +35,7 @@ function App() {
       if (scrollProgress) {
         const scrolled = window.scrollY;
         const max = document.documentElement.scrollHeight - window.innerHeight;
-        const fraction = scrolled / max;
+        const fraction = max > 0 ? scrolled / max : 0;
         scrollProgress.style.transform = `scaleX(${fraction})`;
       }
     };
@@ -46,6 +47,15 @@ function App() {
     };
   }, []);
 
+  useEffect(() => {
+    const resize = new ResizeObserver(() => ScrollTrigger.refresh());
+    resize.observe(document.querySelector('main'));
+    if (currentPage === 'home') {
+      document.getElementById(window.location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
+    }
+    return () => resize.disconnect();
+  }, [currentPage]);
+
   return (
     <>
       <div id="scroll-progress" className="scroll-progress" style={{ transform: 'scaleX(0)' }}></div>
@@ -56,11 +66,11 @@ function App() {
         {currentPage === 'home' && (
           <>
             <Hero />
-            <DigitalPresence />
-            <About />
-            <Services />
-            <Skills />
             <Projects />
+            <About />
+            <Skills />
+            <Services />
+            <DigitalPresence />
             <Cta />
           </>
         )}

@@ -1,262 +1,109 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
+import { ArrowUpRight, ChevronDown, Code2, ShieldCheck, X } from 'lucide-react';
 import { PROJECTS } from '../data/content';
-import { 
-  Terminal, ExternalLink
-} from 'lucide-react';
-import internshipCertificate from '../assets/Internship_Certificate.png';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import certificate from '../assets/Internship_Certificate.png';
 
-gsap.registerPlugin(ScrollTrigger);
+const selected = PROJECTS.filter(p => p.featured).sort((a, b) => a.featured - b.featured);
+const archive = PROJECTS.filter(p => !p.featured);
 
-const GithubIcon = ({ size = 16, ...props }) => (
-  <svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
-    <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
-  </svg>
-);
+function ProjectVisual({ id }) {
+  if (id === 'nodes') {
+    return (
+      <svg viewBox="0 0 480 240" aria-hidden="true">
+        {[0, 1, 2, 3, 4].map(i => (
+          <g key={i} transform={`rotate(${i * 72} 240 120)`}>
+            <path d="M240 120V28" stroke="currentColor" strokeDasharray="4 5" />
+            <circle cx="240" cy="28" r="14" fill="#112d29" stroke="currentColor" />
+            <circle cx="240" cy="28" r="4" fill="currentColor" />
+          </g>
+        ))}
+        <circle cx="240" cy="120" r="53" stroke="currentColor" opacity=".3" fill="none" />
+        <circle cx="240" cy="120" r="32" fill="#08231c" stroke="currentColor" />
+        <path d="m240 103 17 9-17 9-17-9z M223 120l17 9 17-9 M223 128l17 9 17-9"
+          stroke="currentColor" strokeWidth="2.5" fill="none" />
+      </svg>
+    );
+  }
+  if (id === 'shield') return <ShieldCheck size={104} strokeWidth={1.2} />;
+  return <img src={`/projects/${id}.webp`} alt="" loading="lazy" />;
+}
 
-const CertificateIcon = ({ size = 16, ...props }) => (
-  <svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
-    <circle cx="12" cy="8" r="6"></circle>
-    <path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"></path>
-  </svg>
-);
-
-
-
-export default function Projects() {
-  const ref = useRef(null);
-  const [activeTabs, setActiveTabs] = useState({});
-  const [certificateOpen, setCertificateOpen] = useState(false);
-
-  useEffect(() => {
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) return;
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.05, rootMargin: '0px 0px -50px 0px' });
-
-    if (ref.current) {
-      const cards = ref.current.querySelectorAll('.reveal');
-      cards.forEach((card, index) => {
-        card.style.transitionDelay = `${(index % 2) * 0.1}s`;
-        observer.observe(card);
-      });
-    }
-
-    return () => observer.disconnect();
-  }, []);
-
-  const handleMouseMove = (e) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    e.currentTarget.style.setProperty('--mouse-x', `${x}px`);
-    e.currentTarget.style.setProperty('--mouse-y', `${y}px`);
-  };
-
-  const getActiveTab = (idx) => activeTabs[idx] || 'overview';
-  const setTab = (idx, tab) => setActiveTabs(prev => ({ ...prev, [idx]: tab }));
-
+function ProjectCard({ project, onPreview }) {
+  const { title, id, links, summary, stack, status, impact, resultIndex } = project;
   return (
-    <section className="projects" id="projects" ref={ref}>
-      <div className="container">
-        <div className="projects__header">
-          <h2 className="projects__title">
-            FEATURED PROJECTS
-            <span className="title-dot">.</span>
-          </h2>
-          <p className="projects__subtitle">Production-ready systems, tools, and platforms showing technical trade-offs, architecture decisions, and code principles.</p>
-        </div>
-        <div className="projects__grid-vertical">
-          {PROJECTS.map((project, i) => {
-            const currentTab = getActiveTab(i);
-            return (
-              <div 
-                className="project-case-card reveal" 
-                key={i}
-                onMouseMove={handleMouseMove}
-              >
-                <div className="project-case-card__spotlight" />
-                
-                {/* Left Column - Specifications & Core Tech */}
-                <div className="project-case-card__left">
-                  <div className="project-case-card__visual">
-                    <img src={project.image} alt={project.title} className="project-case-card__img" />
-                    <div className="project-case-card__img-overlay" />
-                    <div className="project-case-card__hud">
-                      <span className="project-case-card__number">CASE-0{i + 1}</span>
-                    </div>
-                  </div>
-                  
-                  {project.architecture && (
-                    <div className="project-case-card__blueprint">
-                      <span className="blueprint-label">
-                        <Terminal size={12} />
-                        SYSTEM ARCHITECTURE
-                      </span>
-                      <pre className="blueprint-schema">{project.architecture}</pre>
-                    </div>
-                  )}
-
-                  <div className="project-case-card__stack-groups">
-                    {project.techStack.slice(0, 3).map((stack, sIdx) => (
-                      <div key={sIdx} className="stack-group-inline">
-                        <span className="stack-group-label">{stack.group}:</span>
-                        <div className="stack-group-tags">
-                          {stack.skills.map((skill, skIdx) => (
-                            <span key={skIdx} className="stack-pill">{skill}</span>
-                          ))}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-
-                  <div className="project-case-card__links">
-                    {project.links.github && (
-                      <a href={project.links.github} target="_blank" rel="noreferrer" className="project-link-btn">
-                        <GithubIcon size={16} />
-                        <span>Source Code</span>
-                      </a>
-                    )}
-                    {project.links.live && (
-                      <a href={project.links.live} target="_blank" rel="noreferrer" className="project-link-btn project-link-btn--active">
-                        <ExternalLink size={16} />
-                        <span>Live Demo</span>
-                      </a>
-                    )}
-                    {project.links.certificate && (
-                      <button 
-                        onClick={() => setCertificateOpen(true)} 
-                        className="project-link-btn"
-                        style={{ cursor: 'pointer' }}
-                      >
-                        <CertificateIcon size={16} />
-                        <span>Certificate</span>
-                      </button>
-                    )}
-                  </div>
-                </div>
-
-                {/* Right Column - Deep-Dive Tabs */}
-                <div className="project-case-card__right">
-                  <div className="project-case-card__header-flex">
-                    <span className="project-case-card__category">{project.category}</span>
-                    <span className={`project-case-card__status status--${project.status.toLowerCase().replace(' ', '-')}`}>
-                      {project.status}
-                    </span>
-                  </div>
-                  
-                  <h3 className="project-case-card__name">{project.title}</h3>
-                  <p className="project-case-card__summary">{project.summary}</p>
-                  
-                  {/* Tab Controls */}
-                  <div className="project-tabs">
-                    <button 
-                      className={`project-tab-btn ${currentTab === 'overview' ? 'active' : ''}`}
-                      onClick={() => setTab(i, 'overview')}
-                    >
-                      Overview
-                    </button>
-                    <button 
-                      className={`project-tab-btn ${currentTab === 'engineering' ? 'active' : ''}`}
-                      onClick={() => setTab(i, 'engineering')}
-                    >
-                      Engineering Details
-                    </button>
-                    <button 
-                      className={`project-tab-btn ${currentTab === 'lessons' ? 'active' : ''}`}
-                      onClick={() => setTab(i, 'lessons')}
-                    >
-                      Impact & Lessons
-                    </button>
-                  </div>
-
-                  {/* Tab Panels */}
-                  <div className="project-tab-content">
-                    {currentTab === 'overview' && (
-                      <div className="tab-pane fade-in">
-                        <div className="pane-section">
-                          <h4 className="pane-title">Why I Built This</h4>
-                          <p className="pane-desc">{project.whyBuilt}</p>
-                        </div>
-                        <div className="pane-section">
-                          <h4 className="pane-title">Core Highlights</h4>
-                          <div className="pane-highlights">
-                            {project.highlights.map((h, hIdx) => (
-                              <span key={hIdx} className="highlight-pill">{h}</span>
-                            ))}
-                          </div>
-                        </div>
-                      </div>
-                    )}
-
-                    {currentTab === 'engineering' && (
-                      <div className="tab-pane fade-in">
-                        <div className="pane-section">
-                          <h4 className="pane-title">Engineering Challenges</h4>
-                          <ul className="pane-list">
-                            {project.challenges.map((challenge, cIdx) => (
-                              <li key={cIdx}>{challenge}</li>
-                            ))}
-                          </ul>
-                        </div>
-                        <div className="pane-section">
-                          <h4 className="pane-title">Technical Decisions & Trade-offs</h4>
-                          <div className="pane-decisions">
-                            {project.decisions.map((decision, dIdx) => (
-                              <div key={dIdx} className="decision-item">
-                                <span className="decision-choice">{decision.choice}</span>
-                                <p className="decision-reason">{decision.reason}</p>
-                              </div>
-                            ))}
-                          </div>
-                        </div>
-                      </div>
-                    )}
-
-                    {currentTab === 'lessons' && (
-                      <div className="tab-pane fade-in">
-                        <div className="pane-section">
-                          <h4 className="pane-title">Measurable Achievements</h4>
-                          <ul className="pane-list pane-list--impact">
-                            {project.impact.map((imp, impIdx) => (
-                              <li key={impIdx}>{imp}</li>
-                            ))}
-                          </ul>
-                        </div>
-                        <div className="pane-section">
-                          <h4 className="pane-title">Lessons & Technical Retrospective</h4>
-                          <p className="pane-desc italic-text">"{project.lessons}"</p>
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                </div>
-
-              </div>
-            );
-          })}
+    <article className="case" aria-labelledby={id}>
+      <div className="case__intro">
+        <p className="case__type">{project.category} <span> / </span> {status}</p>
+        <h3 id={id}>{title}</h3>
+      </div>
+      <div className={`case__art case__art--${id}`} aria-hidden="true">
+        <ProjectVisual id={id} />
+      </div>
+      <div className="case__body">
+        <p>{summary}</p>
+        <p className="case__result">{impact[resultIndex]}</p>
+        <p className="case__stack">{stack}</p>
+        <div className="case__links">
+          {links.live && (
+            <a href={links.live} target="_blank" rel="noreferrer">Live site <ArrowUpRight size={16} /></a>
+          )}
+          <a href={links.github} target="_blank" rel="noreferrer"><Code2 size={17} /> Source code</a>
+          {links.certificate && <button onClick={onPreview}>Certificate <ArrowUpRight size={16} /></button>}
         </div>
       </div>
-
-      {/* Inline Certificate Modal */}
-      {certificateOpen && (
-        <div className="certificate-modal-overlay" onClick={() => setCertificateOpen(false)}>
-          <div className="certificate-modal-content" onClick={(e) => e.stopPropagation()}>
-            <button className="certificate-modal-close" onClick={() => setCertificateOpen(false)}>
-              &times;
-            </button>
-            <img src={internshipCertificate} alt="Internship Certificate" className="certificate-modal-img" />
+      <details className="case__details">
+        <summary>Case study <ChevronDown size={18} /></summary>
+        <div className="case__notes">
+          <div>
+            <h4>Why I built it</h4>
+            <p>{project.whyBuilt}</p>
+            <h4>Architecture</h4>
+            <p>{project.architecture}</p>
+            <h4>Engineering challenges</h4>
+            <ul>{project.challenges.map(item => <li key={item}>{item}</li>)}</ul>
+          </div>
+          <div>
+            <h4>Decisions and trade-offs</h4>
+            {project.decisions.map(({ choice, reason }) => (
+              <p key={choice}><strong>{choice}</strong> {reason}</p>
+            ))}
+            <h4>Results</h4>
+            <ul>{impact.map(item => <li key={item}>{item}</li>)}</ul>
+            <h4>What I learned</h4>
+            <p>{project.lessons}</p>
           </div>
         </div>
-      )}
+      </details>
+    </article>
+  );
+}
+
+export default function Projects() {
+  const [showAll, setShowAll] = useState(false);
+  const dialog = useRef(null);
+
+  function card(project) {
+    return <ProjectCard key={project.id} project={project} onPreview={() => dialog.current.showModal()} />;
+  }
+
+  return (
+    <section className="projects" id="projects">
+      <div className="container">
+        <h2 className="projects__title">Featured projects<span>.</span></h2>
+        {selected.map(card)}
+        <button className="btn btn--outline-light projects__toggle"
+          aria-expanded={showAll} aria-controls="more-projects" onClick={() => setShowAll(!showAll)}>
+          {showAll ? 'Show fewer projects' : 'View all projects'} <ChevronDown size={18} />
+        </button>
+        <div id="more-projects" hidden={!showAll}>
+          {showAll && archive.map(card)}
+        </div>
+        <dialog className="certificate" aria-label="Internship certificate" ref={dialog}
+          onClick={event => { if (event.target === dialog.current) dialog.current.close(); }}>
+          <button aria-label="Close certificate" onClick={() => dialog.current.close()}><X /></button>
+          <img src={certificate} loading="lazy" alt="Euphoria GenX internship certificate" />
+        </dialog>
+      </div>
     </section>
   );
 }

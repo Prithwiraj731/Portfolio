@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import { SERVICES } from '../data/content';
 import { 
   Monitor, Cpu, Smartphone, ArrowRight, ExternalLink, 
-  ShieldCheck, Bot, Sparkles, CheckCircle2, Layers
+  Sparkles
 } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -47,10 +47,8 @@ export default function Services() {
             <span className="services__badge-dot" />
             <span>Client Solutions & Freelance</span>
           </div>
-          <h2 className="services__title">MY SERVICES & CAPABILITIES</h2>
-          <p className="services__subtitle">
-            I engineer high-performance web systems, scalable backend architectures, and intelligent digital experiences tailored for clients, high-growth startups, and clinics.
-          </p>
+          <h2 className="services__title">Services</h2>
+
         </div>
 
         {/* Existing 3 Core Service Categories */}
@@ -67,10 +65,7 @@ export default function Services() {
                 </div>
                 <h3 className="service-card__title">{service.title}</h3>
                 <p className="service-card__desc">{service.desc}</p>
-                <div className="service-card__footer">
-                  <span className="service-card__tag">Production Ready</span>
-                  <span className="service-card__line" />
-                </div>
+
               </div>
             );
           })}
@@ -87,34 +82,13 @@ export default function Services() {
             </div>
 
             <h3 className="agency-banner__title">
-              Looking for End-to-End Agency & Turnkey Solutions?
+              Need a team for your project?
             </h3>
             
             <p className="agency-banner__desc">
-              Through my dedicated client services platform <strong>ZEROPOINT</strong>, I provide complete turnkey web development, bank-grade <em>Site Shield</em> security hardening, and autonomous AI voice receptionist workflows built specifically to elevate your practice and brand.
+              Through ZEROPOINT, I offer website development, security reviews and AI booking assistants for businesses and clinics.
             </p>
 
-            {/* Capability Pills */}
-            <div className="agency-banner__perks">
-              <div className="agency-banner__perk">
-                <ShieldCheck size={16} className="perk-icon perk-icon--emerald" />
-                <span>Bank-Grade Security Hardening</span>
-              </div>
-              <div className="agency-banner__perk">
-                <Bot size={16} className="perk-icon perk-icon--gold" />
-                <span>AI Voice & WhatsApp Booking Agents</span>
-              </div>
-              <div className="agency-banner__perk">
-                <Layers size={16} className="perk-icon perk-icon--blue" />
-                <span>Custom React & WordPress Platforms</span>
-              </div>
-              <div className="agency-banner__perk">
-                <CheckCircle2 size={16} className="perk-icon perk-icon--accent" />
-                <span>1-on-1 Consultation & Delivery</span>
-              </div>
-            </div>
-
-            {/* Action Buttons */}
             <div className="agency-banner__actions">
               <a 
                 href="https://zeropoint-security.vercel.app" 
@@ -123,7 +97,7 @@ export default function Services() {
                 className="discover-services-btn"
                 id="discover-services-btn"
               >
-                <span>Discover My Services</span>
+                <span>Explore ZEROPOINT</span>
                 <ArrowRight size={18} className="discover-services-btn__arrow" />
                 <ExternalLink size={14} className="discover-services-btn__ext" />
               </a>
@@ -131,12 +105,8 @@ export default function Services() {
               <a 
                 href="#contact" 
                 className="btn btn--outline-light agency-banner__contact-btn"
-                onClick={(e) => {
-                  e.preventDefault();
-                  document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' });
-                }}
               >
-                Book Direct Consultation
+                Discuss a Project
               </a>
             </div>
           </div>
