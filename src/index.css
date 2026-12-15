@@ -113,15 +113,15 @@ html { scroll-padding-top: 92px }
   align-items: end;
   position: relative;
   overflow: clip;
-  padding-top: 104px;
+  padding-top: 88px;
 }
 .hero .container {
   display: grid;
   grid-template-columns: 53% 47%;
   align-items: center;
-  min-height: clamp(510px, min(calc(100svh - 104px), 58vw), 760px);
+  min-height: clamp(510px, min(calc(100svh - 88px), 58vw), 760px);
 }
-.hero__content { position: relative; z-index: 1; padding: clamp(2rem,4vw,4rem) 0 }
+.hero__content { position: relative; z-index: 1; padding: clamp(1.5rem,4vh,3rem) 0 }
 .hero__label {
   display: flex;
   align-items: center;
@@ -185,7 +185,7 @@ html { scroll-padding-top: 92px }
   width: 110%;
   max-width: none;
   height: auto;
-  max-height: clamp(510px,calc(100svh - 105px),745px);
+  max-height: clamp(510px,calc(100svh - 88px),760px);
   object-fit: cover;
   object-position: top;
 }
@@ -197,7 +197,7 @@ html { scroll-padding-top: 92px }
 @media (max-width: 760px) {
   .hero { padding-top: 82px }
   .hero .container { grid-template-columns: 100%; min-height: 0; text-align: center }
-  .hero__content { padding: 2rem 0 1.4rem }
+  .hero__content { padding: 1.4rem 0 .6rem }
   .hero__label, .hero__buttons, .hero__stats { justify-content: center }
   .hero__label { margin-bottom: 1.15rem }
   .hero__title { font-size: min(16vw,5.6rem) }

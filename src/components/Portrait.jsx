@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { ScanLine, Undo2 } from 'lucide-react';
 import heroImage from '../assets/hero1.webp';
+import LanguageScan from './LanguageScan';
 import './Portrait.css';
 
 // Sample the original once. Pointer movement only changes the clipping circle.
@@ -55,7 +56,7 @@ export default function Portrait() {
   return (
     <div className="hero__visual">
       <button type="button" className="portrait" disabled={!ready}
-        aria-label="Scan portrait" aria-pressed={active}
+        aria-label="Scan portrait to reveal JavaScript, Python, C and Bash" aria-pressed={active}
         onPointerMove={track}
         onPointerLeave={event => {
           delete event.currentTarget.dataset.tracking;
@@ -75,6 +76,7 @@ export default function Portrait() {
         <img src={heroImage} alt="" width="1080" height="1350" fetchPriority="high"
           onLoad={event => setReady(drawPrint(event.currentTarget, print.current))} />
         <canvas ref={print} width="1152" height="1440" aria-hidden="true" />
+        {ready && <LanguageScan />}
         {ready && <span className="portrait__control">
           {active ? <Undo2 size={17} /> : <ScanLine size={17} />}
           {active ? 'Original' : 'Scan portrait'}
