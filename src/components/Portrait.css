@@ -1,7 +1,5 @@
 .portrait {
-  --scan-x: 50%;
-  --scan-y: 36%;
-  --lens: clamp(65px, 7.7vw, 108px);
+  --scan-y: 38%;
   position: relative;
   width: 100%;
   background: transparent;
@@ -28,16 +26,51 @@
   position: absolute;
   inset: 0;
   height: 100%;
-  clip-path: circle(0 at var(--scan-x) var(--scan-y));
-  transition: clip-path .46s cubic-bezier(.23,1,.32,1);
+  opacity: 0;
+  mask-image: linear-gradient(to bottom, transparent calc(var(--scan-y) - 13%), black var(--scan-y), transparent calc(var(--scan-y) + 12%));
+  transition: opacity .25s;
 }
-.portrait[data-tracking] canvas {
-  clip-path: circle(var(--lens) at var(--scan-x) var(--scan-y));
-  transition: none;
+.hero__visual:has(.portrait)::before {
+  background: radial-gradient(#14895642 .8px,transparent 1px) center / 12px 12px,
+    radial-gradient(circle at 40% 37%,#e1ffed 10%, #87f4bf 56%, #9be9c3 70%);
 }
+.portrait__orbit {
+  position: absolute;
+  width: 100%;
+  left: 0;
+  top: 11%;
+  z-index: -1;
+  color: #00865a80;
+  overflow: visible;
+  transform: rotate(-26deg) translateX(var(--shift,0px));
+  transition: transform .4s ease-out;
+}
+.portrait__beam {
+  position: absolute;
+  left: 5%;
+  width: 90%;
+  top: var(--scan-y);
+  height: 2px;
+  opacity: 0;
+  background: linear-gradient(90deg,transparent,#00da82 16%,#edfff7 50%,#00da82 84%,transparent);
+  filter: drop-shadow(0 0 5px #00ff91) drop-shadow(0 0 12px #00ff91);
+  pointer-events: none;
+}
+.portrait[data-tracking] :is(canvas,.portrait__beam) { opacity: 1 }
 .portrait[aria-pressed=true] canvas {
-  clip-path: circle(150% at var(--scan-x) var(--scan-y));
-  transition: clip-path .62s cubic-bezier(.22,.8,.2,1);
+  opacity: 1;
+  mask-image: none;
+  animation: print-reveal .85s ease-in-out;
+}
+.portrait[aria-pressed=true] .portrait__beam { animation: beam-pass .85s ease-in-out }
+@keyframes print-reveal {
+  from { clip-path: inset(0 0 100%) }
+  to { clip-path: inset(0) }
+}
+@keyframes beam-pass {
+  0% { top: 0; opacity: 0 }
+  12%,85% { opacity: 1 }
+  100% { top: 100%; opacity: 0 }
 }
 .portrait__control {
   position: absolute;
@@ -64,74 +97,61 @@
   border-color: var(--accent);
   background: #0a3023;
 }
-@media (prefers-reduced-motion: reduce) {
-  .portrait__scale { transform: none }
-  .portrait[data-tracking][aria-pressed=false] canvas { clip-path: circle(0) }
-}
 
-/* Keep the four markers inside the portrait, even at the edges of the lens. */
 .scan-icons {
-  --reach: calc(var(--lens) * .76);
-  --badge: clamp(38px, 3.65vw, 54px);
-  --inset: calc(var(--badge) * .5 + 5px);
   position: absolute;
+  inset: 0;
   pointer-events: none;
-  width: calc(2 * var(--reach));
-  height: calc(2 * var(--reach));
-  left: clamp(var(--inset), calc(var(--scan-x) - var(--reach)), calc(100% - 2 * var(--reach) - var(--inset)));
-  top: clamp(var(--inset), calc(var(--scan-y) - var(--reach)), calc(100% - 2 * var(--reach) - var(--inset) - 94px));
-  opacity: 0;
-  transform: scale(.8);
-  transition: opacity .16s, transform .24s ease-out;
-}
-.portrait:is([data-tracking], [aria-pressed=true]) .scan-icons {
-  opacity: 1;
-  transform: scale(1);
+  transform: translateX(var(--shift,0px));
+  transition: transform .36s ease-out;
 }
 .scan-icon {
   position: absolute;
+  left: 12%;
+  top: 25%;
+  width: clamp(42px, 4.5vw, 66px);
+  aspect-ratio: 1;
   display: grid;
   place-items: center;
-  width: var(--badge);
-  height: var(--badge);
-  border-radius: 50%;
-  transform: translate(-50%, -50%);
-  background: #091b17;
-  border: 1px solid #65efb8;
-  box-shadow: 0 0 0 4px #0b2b2126, 0 5px 14px #0003;
+  border-radius: 29%;
+  background: linear-gradient(140deg,#263d34,#091310 80%);
+  border: 1px solid #d7ffeead;
+  box-shadow: inset 0 1px 2px #ffffff42,0 9px 20px #00332130,0 0 0 4px #ffffff52;
+  transform: translate(-50%,-50%) rotate(-10deg);
+  animation: badge-float 5s ease-in-out infinite alternate;
 }
-.scan-icon:nth-child(even) { left: 100% }
-.scan-icon:nth-child(n+3) { top: 100% }
-.scan-icon svg { width: 59%; height: 59% }
+.scan-icon:nth-child(2) { left: 89%; top: 29%; transform: translate(-50%,-50%) rotate(9deg); animation-delay: -3s }
+.scan-icon:nth-child(3) { left: 3%; top: 53%; transform: translate(-50%,-50%) rotate(7deg); animation-delay: -4s }
+.scan-icon:nth-child(4) { left: 97%; top: 57%; animation-delay: -1.5s }
+.scan-icon svg { width: 56%; height: 56% }
 .scan-icon span {
   position: absolute;
-  top: calc(100% + 6px);
+  top: calc(100% + 8px);
   color: #f8fff9;
   font: 500 .72rem/1.4 var(--font-mono);
   padding: .25rem .55rem;
   background: #0b211b;
   border-radius: 6px;
   opacity: 0;
-  transition: opacity .2s .16s;
+  transition: opacity .2s;
 }
-.portrait[aria-pressed=true] .scan-icons {
-  --badge: clamp(44px, 4.6vw, 64px);
-  left: 17%;
-  top: 25%;
-  width: 66%;
-  height: 33%;
-  transition: opacity .3s, transform .3s, width .45s, height .45s, left .45s, top .45s;
+.portrait:is([data-tracking],[aria-pressed=true],:focus-visible) .scan-icon {
+  transform: translate(-50%,-50%);
+  box-shadow: 0 0 0 2px #47f2a2,0 6px 24px #00815550;
+  transition: transform .35s, box-shadow .35s;
 }
-.portrait[aria-pressed=true] .scan-icon span { opacity: 1 }
+.portrait:is([data-tracking],[aria-pressed=true],:focus-visible) .scan-icon span { opacity: 1 }
+@keyframes badge-float { from { translate: 0 -5px } to { translate: 0 6px } }
+@media (prefers-reduced-motion:reduce) {
+  .portrait .scan-icon, .portrait[aria-pressed=true] :is(canvas,.portrait__beam) { animation: none }
+}
 @media (min-width:761px) and (max-height:680px) {
   .hero__title { font-size: min(8.2vw,14vh) }
   .hero__stats { margin-top: 1.65rem }
   .hero__subtitle { margin: 1rem 0 1.25rem }
 }
 @media (max-width:760px) {
-  .portrait[aria-pressed=true] .scan-icons { top: 22%; height: 35%; left: 13%; width: 74% }
-  .scan-icon span { font-size: .66rem }
-}
-@media (prefers-reduced-motion:reduce) {
-  .portrait[aria-pressed=false] .scan-icons { opacity: 0 }
+  .scan-icon:first-child { left: 9% }
+  .scan-icon span { font-size: .64rem; padding-inline: .38rem }
+  .portrait__control { min-height: 40px; bottom: 20px }
 }
