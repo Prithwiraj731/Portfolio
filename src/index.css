@@ -112,7 +112,7 @@ html { scroll-padding-top: 92px }
   display: grid;
   align-items: end;
   position: relative;
-  overflow: hidden;
+  overflow: clip;
   padding-top: 104px;
 }
 .hero .container {
@@ -631,7 +631,7 @@ html { scroll-padding-top: 92px }
 .case__art--notes { background: #080d14 }
 .case__art--money img { width: 34% }
 .case__art img, .case__art svg { max-width: 100%; transition: transform .55s ease }
-.case__art--nodes svg { width: 100% }
+.case__art--nodes .flow__cover > svg { width: 100% }
 .case:hover .case__art img { transform: scale(1.025) }
 .case__type, .case__stack {
   color: #b3babb;

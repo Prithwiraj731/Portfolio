@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { ArrowUpRight, ChevronDown, Code2, ShieldCheck, X } from 'lucide-react';
 import { PROJECTS } from '../data/content';
+import ProjectFlow from './ProjectFlow';
 import certificate from '../assets/Internship_Certificate.png';
 
 const selected = PROJECTS.filter(p => p.featured).sort((a, b) => a.featured - b.featured);
@@ -36,9 +37,9 @@ function ProjectCard({ project, onPreview }) {
         <p className="case__type">{project.category} <span> / </span> {status}</p>
         <h3 id={id}>{title}</h3>
       </div>
-      <div className={`case__art case__art--${id}`} aria-hidden="true">
+      <ProjectFlow project={project}>
         <ProjectVisual id={id} />
-      </div>
+      </ProjectFlow>
       <div className="case__body">
         <p>{summary}</p>
         <p className="case__result">{impact[resultIndex]}</p>

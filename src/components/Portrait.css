@@ -1,0 +1,70 @@
+.portrait {
+  --scan-x: 50%;
+  --scan-y: 36%;
+  --lens: clamp(65px, 7.7vw, 108px);
+  position: relative;
+  width: 100%;
+  background: transparent;
+  cursor: crosshair;
+  touch-action: manipulation;
+}
+.portrait__scale {
+  position: absolute;
+  width: 110%;
+  top: 6.5%;
+  left: -5%;
+  color: #23705288;
+  z-index: -1;
+  transform: rotate(var(--rotation, 0deg));
+  transition: transform .5s ease-out;
+}
+.hero__visual .portrait img, .portrait canvas {
+  width: 100%;
+  object-fit: cover;
+  object-position: top;
+  pointer-events: none;
+}
+.portrait canvas {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  clip-path: circle(0 at var(--scan-x) var(--scan-y));
+  transition: clip-path .46s cubic-bezier(.23,1,.32,1);
+}
+.portrait[data-tracking] canvas {
+  clip-path: circle(var(--lens) at var(--scan-x) var(--scan-y));
+  transition: none;
+}
+.portrait[aria-pressed=true] canvas {
+  clip-path: circle(150% at var(--scan-x) var(--scan-y));
+  transition: clip-path .62s cubic-bezier(.22,.8,.2,1);
+}
+.portrait__control {
+  position: absolute;
+  bottom: clamp(22px, 3vw, 42px);
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  gap: 10px;
+  padding: 0 19px;
+  min-height: 44px;
+  border: 1px solid #ffffff60;
+  background: #101614eb;
+  border-radius: 100px;
+  color: #fff;
+  font: 500 .78rem var(--font-mono);
+  transition: border-color .2s, background .2s;
+  cursor: pointer;
+}
+.portrait__control svg { color: var(--accent) }
+.portrait:hover .portrait__control, .portrait:focus-visible .portrait__control {
+  border-color: var(--accent);
+  background: #0a3023;
+}
+@media (prefers-reduced-motion: reduce) {
+  .portrait__scale { transform: none }
+  .portrait[data-tracking][aria-pressed=false] canvas { clip-path: circle(0) }
+}
