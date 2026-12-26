@@ -1,77 +1,97 @@
 import { useEffect, useRef, useState } from 'react';
-import { ABOUT } from '../data/content';
-import { Code2, Brain, Palette, Download, Eye, EyeOff, FileText } from 'lucide-react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { ArrowUpRight, Download, Eye, EyeOff, FileText, Globe2, Radar } from 'lucide-react';
+import { ABOUT, PROJECTS } from '../data/content';
 import heroImage2 from '../assets/hero2.webp';
+import TechStack from './TechStack';
+import Activity from './Activity';
+import './Bento.css';
+
 const resumePdf = '/MY_RESUME.pdf';
+const research = PROJECTS.find(project => project.id === 'shield');
+const clock = new Intl.DateTimeFormat('en-GB', {
+  timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit',
+});
 
-gsap.registerPlugin(ScrollTrigger);
-
-const ICON_MAP = { Code2, Brain, Palette };
-
-export default function About() {
-  const ref = useRef(null);
-  const [showPreview, setShowPreview] = useState(false);
+function WorldClock() {
+  const canvas = useRef(null);
+  const angle = useRef(-2.93);
+  const pointerX = useRef(0);
+  const [time, setTime] = useState(() => clock.format(new Date()));
 
   useEffect(() => {
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) return;
-
-    const ctx = gsap.context(() => {
-      gsap.from('.about__image', {
-        scrollTrigger: { trigger: ref.current, start: 'top 80%', once: true },
-        opacity: 0, x: -50, duration: 0.8, ease: 'power3.out',
+    const timer = setInterval(() => setTime(clock.format(new Date())), 10000);
+    const el = canvas.current;
+    let globe;
+    let visible = false;
+    const observer = new IntersectionObserver(async ([entry]) => {
+      visible = entry.isIntersecting;
+      if (globe) return globe.toggle(visible);
+      if (!visible || !el.getContext('webgl', { alpha: true })) return;
+      const { default: createGlobe } = await import('cobe');
+      if (!visible || globe) return;
+      globe = createGlobe(el, {
+        devicePixelRatio: 2, width: 520, height: 520, phi: angle.current, theta: .28,
+        dark: 1, diffuse: 1.5, mapSamples: 12500, mapBrightness: 6,
+        baseColor: [.28, .65, .51], markerColor: [0, 1, .52], glowColor: [.04, .29, .2],
+        markers: [{ location: [21, 78], size: .085 }],
+        onRender(state) { state.phi = angle.current; },
       });
-      gsap.from('.about__content > *', {
-        scrollTrigger: { trigger: ref.current, start: 'top 75%', once: true },
-        opacity: 0, y: 30, duration: 0.6, stagger: 0.12, ease: 'power3.out',
-      });
-      gsap.from('.resume-section', {
-        scrollTrigger: { trigger: '.resume-section', start: 'top 85%', once: true },
-        opacity: 0, y: 30, duration: 0.6, ease: 'power3.out',
-      });
-    }, ref);
-    return () => ctx.revert();
+    });
+    observer.observe(el);
+    return () => {
+      visible = false;
+      clearInterval(timer);
+      observer.disconnect();
+      globe?.destroy();
+    };
   }, []);
 
   return (
-    <section className="about" id="about" ref={ref}>
+    <article className="tile world">
+      <h3 className="tile-label"><Globe2 /> India</h3>
+      <time>{time} <small>IST</small></time>
+      <canvas ref={canvas} width="520" height="520" aria-label="Globe centered on India. Drag or use arrow keys to rotate."
+        tabIndex={0} onPointerDown={e => {
+          pointerX.current = e.clientX;
+          e.currentTarget.setPointerCapture(e.pointerId);
+        }}
+        onPointerMove={e => {
+          if (!e.currentTarget.hasPointerCapture(e.pointerId)) return;
+          angle.current += (e.clientX - pointerX.current) * .01;
+          pointerX.current = e.clientX;
+        }}
+        onKeyDown={e => {
+          if (e.key === 'ArrowRight') angle.current += .15;
+          if (e.key === 'ArrowLeft') angle.current -= .15;
+        }} />
+    </article>
+  );
+}
+
+export default function About() {
+  const [showPreview, setShowPreview] = useState(false);
+  return (
+    <section className="about" id="about">
       <div className="container">
-        <div className="about__grid">
-          <div className="about__visual">
-            <div className="about__image">
-              <img src={heroImage2} alt="" width="1080" height="1350" loading="lazy" />
-            </div>
-            <div className="about__badge">{ABOUT.badge}</div>
-          </div>
-
-          <div className="about__content">
-            <div className="about__label">{ABOUT.label}</div>
-            <h2 className="about__title">{ABOUT.title}</h2>
-            <p className="about__desc">{ABOUT.desc}</p>
-            <div className="about__features">
-              {ABOUT.features.map((f, i) => {
-                const Icon = ICON_MAP[f.icon];
-                return (
-                  <div className="about__feature" key={i}>
-                    <div className="about__feature-icon">
-                      {Icon && <Icon />}
-                    </div>
-                    <div>
-                      <h3>{f.title}</h3>
-                      <p>{f.desc}</p>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-            <a href="#services" className="btn btn--light">
-              Explore My Services
-            </a>
-          </div>
+        <h2 className="about__title">Beyond the code<span>.</span></h2>
+        <div className="bento">
+          <article className="tile bio">
+            <div className="tile-label"><span className="status-dot" /> {ABOUT.label}</div>
+            <h3>Design &amp;<br />engineering.</h3>
+            <p>{ABOUT.desc}</p>
+            <a href="#services">Explore services <ArrowUpRight size={18} /></a>
+            <img src={heroImage2} alt="" width="1080" height="1350" loading="lazy" />
+          </article>
+          <WorldClock />
+          <a className="tile research" href={research.links.github} target="_blank" rel="noreferrer">
+            <div className="tile-label">Active research <ArrowUpRight /></div>
+            <h3>{research.title}</h3>
+            <p>Windows threat detection</p>
+            <Radar className="radar" strokeWidth={0.7} aria-hidden="true" />
+          </a>
+          <TechStack />
+          <Activity />
         </div>
-
         {/* ── Resume Section (Full-Width Row) ── */}
         <div className="resume-section">
           <div className="resume-section__bar">

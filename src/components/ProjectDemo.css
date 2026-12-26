@@ -1,0 +1,180 @@
+.demo-launch, .project-demo button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font: 600 .87rem var(--font-body);
+  min-height: 42px;
+  border-radius: 12px;
+  padding: 10px 16px;
+  background: #1a2220;
+  color: #f5f6f5;
+  border: 1px solid #36403e;
+}
+.demo-launch, .project-demo .demo-action {
+  background: var(--accent);
+  color: #062719;
+  border: 0;
+  border-radius: 40px;
+}
+.demo-launch {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  box-shadow: 0 3px 18px #031b1740;
+}
+.project-demo button:not(:disabled):hover { border-color: var(--accent); filter: brightness(1.15) }
+.demo-launch:hover, .project-demo .demo-action:not(:disabled):hover { background: #96ffcb }
+.project-demo button:disabled { cursor: default }
+.project-demo .demo-action:disabled { background: #29493c; color: #acc2b6 }
+.project-demo :focus-visible, .demo-launch:focus-visible { outline: 3px solid #6bcaff; outline-offset: 3px }
+body:has(.project-demo[open]) { overflow: hidden }
+.project-demo {
+  --space: clamp(18px, 3vw, 32px);
+  width: min(760px, 94vw);
+  max-width: none;
+  max-height: 92dvh;
+  margin: auto;
+  background: #101514;
+  border: 1px solid #38423e;
+  color: white;
+  border-radius: 24px;
+  box-shadow: 0 28px 80px #0009;
+  overscroll-behavior: contain;
+}
+.project-demo[open] { animation: trace-in .22s ease-out }
+.project-demo::backdrop { background: #020606ca; backdrop-filter: blur(7px) }
+.demo-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px var(--space);
+  background: #141a18;
+  border-bottom: 1px solid #303835;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+.demo-header strong { font: 600 1.12rem/1.15 var(--font-display) }
+.demo-header button { border-radius: 50%; width: 42px; flex: none; padding: 0 }
+.project-demo h3 { font: 600 clamp(1.5rem, 3vw, 2rem)/1.12 var(--font-display); letter-spacing: -.03em }
+.project-demo p { color: #c4ceca; font-size: .94rem; line-height: 1.55 }
+.project-demo small { display: block; color: #a9b9b2; font: .76rem/1.5 var(--font-mono) }
+.project-demo button[aria-pressed=true] { color: var(--accent); border-color: #00d981; background: #0b3325 }
+.fitting, .training { display: grid; grid-template-columns: 53% 47%; align-items: center }
+.fitting__image {
+  position: relative;
+  aspect-ratio: 3/4;
+  width: 100%;
+  overflow: hidden;
+}
+.fitting__image, .fitting__before { background: #e8d2bc url('/projects/outfit-pair.webp') right center / 200% 100% no-repeat }
+.fitting__before { position: absolute; inset: 0; background-position: left center; clip-path: inset(0 calc(100% - var(--split)) 0 0) }
+.fitting__image span {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--split);
+  width: 2px;
+  background: white;
+  display: grid;
+  place-content: center;
+  box-shadow: 0 0 6px #0004;
+}
+.fitting__image svg { background: #fff; border-radius: 50%; color: #111; width: 42px; height: 42px; padding: 10px; box-shadow: 0 3px 12px #0004 }
+.fitting__image input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; touch-action: pan-y }
+.fitting__image:focus-within { outline: 4px solid #38aaff; outline-offset: -4px }
+.fit-options, .training-data, .quiz, .study { padding: var(--space) }
+.fit-options p { margin: 14px 0 20px }
+.fit-options button { width: 100%; margin-bottom: 8px }
+.fit-options small, .training-data small:last-child { margin-top: 14px }
+.training-map {
+  position: relative;
+  aspect-ratio: 1;
+  width: 100%;
+  background: radial-gradient(#97ffd524 1px, transparent 1px) center / 16px 16px, radial-gradient(circle,#164934,#101514 70%);
+}
+.training-map svg { display: block }
+.training-map .upload { animation: send-update 1.65s ease-in-out both }
+.training-map .download { animation: send-update 1.65s ease-in-out reverse both }
+@keyframes send-update { from { transform: translate(var(--dx),var(--dy)) } to { transform: translate(0,0) } }
+.training-map button, .coordinator {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  width: 46px;
+  height: 46px;
+  font: 600 .9rem var(--font-mono);
+}
+.coordinator { left: 50%; top: 50%; background: var(--accent); color: #05281b; display: grid; place-content: center; justify-items: center; gap: 4px; width: 78px; height: 78px }
+.training-data { padding-left: 12px }
+.training-data h3, .study-files h3 { margin: 8px 0 12px }
+.training-data p { min-height: 4.7em }
+.training-data dl { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin: 14px 0 22px; font-size: .85rem; color: #c3d0ca }
+.training-data dd { text-align: right; font: .84rem var(--font-mono); color: white }
+.training-data dd:last-child, .quiz small, .study small, .training-data small:first-child { color: var(--accent) }
+.quiz-progress { display: flex; gap: 5px; margin: 16px 0 24px }
+.quiz-progress i { flex: 1; height: 4px; background: #404944; border-radius: 2px }
+.quiz-progress .right { background: var(--accent) }
+.quiz-progress .wrong { background: #ff9075 }
+.quiz h3 { margin-bottom: 20px }
+.quiz > button { display: flex; width: 100%; justify-content: start; margin: 8px 0; text-align: left; gap: 14px; font: 500 1rem var(--font-mono) }
+.quiz > button span { font-size: .76rem; padding: 5px 9px; background: #ffffff12; border-radius: 6px }
+.quiz > button svg { margin-left: auto }
+.quiz .right:is(button) { background: #103828; border-color: var(--accent) }
+.quiz .wrong:is(button) { background: #421f1a; border-color: #ff9075 }
+.quiz p { margin: 16px 0; min-height: 3.1em }
+.quiz > div:last-child { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap }
+.study label { display: flex; align-items: center; padding: 0 14px; gap: 12px; border: 1px solid #47524e; border-radius: 12px; margin: 14px 0 }
+.study input { background: transparent; font-size: 1rem; min-width: 0; width: 100%; color: white; border: none; padding: 14px 0 }
+.subjects { display: flex; gap: 8px; flex-wrap: wrap }
+.study-files { display: grid; grid-template-columns: 40% 1fr; gap: 14px; margin-top: 24px }
+.study-files button { width: 100%; margin-bottom: 6px; justify-content: flex-start; text-align: left }
+.study-files section { background: #edece4; color: #11291f; padding: 20px; border-radius: 14px; min-height: 190px }
+.study-files p { color: #b6c6bd }
+.study-files section p, .study-files section small { color: #28473b }
+@media(max-width: 800px) {
+  .demo-launch { left: 6px; bottom: 6px; min-height: 40px; font-size: .76rem; padding-inline: 11px }
+  .case__art:has(.demo-launch) {
+    width: 100%;
+    aspect-ratio: auto;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    background: transparent;
+    overflow: visible;
+  }
+  .case__art:has(.demo-launch) .flow__cover {
+    grid-column: 1/-1;
+    aspect-ratio: 2;
+    overflow: hidden;
+    border-radius: 14px;
+    background: radial-gradient(ellipse, #11352d, #071512);
+  }
+  .case__art:has(.demo-launch) .flow__toggle, .demo-launch {
+    position: static;
+    width: 100%;
+    min-width: 0;
+    padding: 8px 4px;
+    line-height: 1.2;
+    gap: 5px;
+  }
+  .case__art:has(.demo-launch) .flow__toggle { grid-area: 2 / 2 }
+  .demo-launch { grid-area: 2 / 1 }
+  .demo-launch svg, .case__art .flow__toggle svg { flex-shrink: 0 }
+  .case__art:has(.demo-launch) .flow__cover img { width: 100%; height: 100%; object-fit: cover }
+}
+@media(max-width: 640px) {
+  .fitting, .training, .study-files { grid-template-columns: 100% }
+  .fitting__image { width: min(100%, 36dvh); justify-self: center }
+  .fit-options { display: flex; flex-wrap: wrap; gap: 6px }
+  .fit-options p { margin: 0 0 6px }
+  .fit-options button, .subjects button { flex: auto; width: auto; font-size: .78rem; padding-inline: 9px }
+  .fit-options small { margin-top: 0 }
+  .training-map { max-width: 315px; justify-self: center }
+  .training-data { padding: 0 var(--space) var(--space) }
+  .training-data p { min-height: 0 }
+  .study-files { gap: 10px; margin-top: 14px }
+  .study-files section { min-height: 0 }
+  .quiz > button { font-size: .9rem }
+}

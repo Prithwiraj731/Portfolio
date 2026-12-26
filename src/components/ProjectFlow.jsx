@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { X, Workflow, ArrowRight, ArrowLeft } from 'lucide-react';
 import './ProjectFlow.css';
+import ProjectDemo from './ProjectDemo';
 
 const journeys = {
   lunaria: [
@@ -54,6 +55,7 @@ export default function ProjectFlow({ project, children }) {
         onClick={() => setStep(open ? null : 0)}>
         {open ? <X size={16} /> : <><Workflow size={16} /> System flow</>}
       </button>
+      {!open && <ProjectDemo project={project} />}
       {open && (
         <div className="flow">
           <div className="flow__rail">
