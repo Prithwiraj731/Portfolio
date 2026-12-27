@@ -95,6 +95,30 @@ export default function Footer() {
             <a href="#terms-of-service" onClick={(e) => handleBottomLinkClick(e, 'terms-of-service')}>Terms of Service</a>
           </div>
         </div>
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 996 96" width="100%"
+          style={{ display: 'block', marginTop: 'clamp(36px, 5vw, 80px)' }}>
+          <title>Prithwiraj</title>
+          <defs>
+            <linearGradient id="prithwiraj-fade" x2="0" y2="1">
+              <stop stopColor="white" stopOpacity=".31" />
+              <stop offset=".62" stopColor="white" stopOpacity=".12" />
+              <stop offset="1" stopColor="white" stopOpacity=".015" />
+            </linearGradient>
+            <path id="prithwiraj-r" d="M0 0H76Q99 0 99 23V40Q99 58 79 62L102 96H73L51 63H25V96H0ZM25 21V43H67Q74 43 74 36V28Q74 21 67 21Z" />
+          </defs>
+          <g fill="url(#prithwiraj-fade)" fillRule="evenodd">
+            <path d="M0 0H76Q100 0 100 24V42Q100 66 76 66H25V96H0ZM25 21V45H67Q75 45 75 37V29Q75 21 67 21Z" />
+            <use href="#prithwiraj-r" x="112" />
+            <path d="M224 0H249V96H224Z" />
+            <path transform="translate(260)" d="M0 0H100V21H62V96H37V21H0Z" />
+            <path transform="translate(372)" d="M0 0H25V37H75V0H100V96H75V59H25V96H0Z" />
+            <path transform="translate(484)" d="M0 0H26L41 64L59 0H81L99 64L114 0H140L115 96H86L70 41L54 96H25Z" />
+            <path d="M636 0H661V96H636Z" />
+            <use href="#prithwiraj-r" x="672" />
+            <path transform="translate(784)" d="M0 96L36 0H68L104 96H77L71 78H33L27 96ZM40 58H64L52 23Z" />
+            <path transform="translate(896)" d="M75 0H100V71Q100 96 75 96H25Q0 96 0 71V53H25V66Q25 75 34 75H66Q75 75 75 66Z" />
+          </g>
+        </svg>
       </div>
     </footer>
   );
